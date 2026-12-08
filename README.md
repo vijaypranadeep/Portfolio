@@ -74,3 +74,4 @@ Return HTTP `200 OK` on success or `4xx/5xx` JSON `{ "error": "..." }` on failur
 ### Fallback Behavior
 When `VITE_CONTACT_ENDPOINT` is empty, the form validates every field client-side, displays an explicit notice that the backend endpoint is unconfigured, and generates a pre-filled `mailto:` brief button so visitors can still send inquiries immediately.
 # Portfolio
+# Portfolio
