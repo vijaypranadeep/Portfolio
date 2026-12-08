@@ -1,0 +1,195 @@
+@import './fonts.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #0D0D0D;
+  --bg-secondary: #151515;
+  --bg-deep: #080808;
+  --accent-signal: #FF6838;
+  --text-primary: #FFFFFF;
+  --text-secondary: #A1A1A1;
+  --border-subtle: #262626;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  /* Accessible keyboard focus ring */
+  *:focus-visible {
+    outline: 2px solid #FF6838;
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  /* Selective dark glassmorphism utilities */
+  .glass-surface {
+    background: linear-gradient(
+      145deg,
+      rgba(24, 24, 24, 0.66) 0%,
+      rgba(13, 13, 13, 0.54) 100%
+    );
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .glass-panel {
+    background: rgba(13, 13, 13, 0.72);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 8px;
+    box-shadow:
+      0 20px 50px rgba(0, 0, 0, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  /* Strategic ambient #FF6838 lighting pools */
+  .ambient-orange-radial {
+    background: radial-gradient(
+      ellipse at center,
+      rgba(255, 104, 56, 0.14) 0%,
+      rgba(255, 104, 56, 0.05) 42%,
+      transparent 72%
+    );
+    pointer-events: none;
+  }
+
+  .ambient-orange-soft {
+    background: radial-gradient(
+      circle at center,
+      rgba(255, 104, 56, 0.1) 0%,
+      rgba(255, 104, 56, 0.025) 48%,
+      transparent 74%
+    );
+    pointer-events: none;
+  }
+
+  /* Restrained orange gradient accent for primary CTAs & active markers */
+  .accent-orange-gradient {
+    background: linear-gradient(135deg, #FF6838 0%, #FF7D54 100%);
+  }
+}
+
+/* Orbital capabilities animation (GPU-composited, zero React state updates) */
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitCounterSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes orbitFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.orbit-spin {
+  animation: orbitSpin 56s linear infinite;
+}
+
+.orbit-counter-spin {
+  animation: orbitCounterSpin 56s linear infinite;
+}
+
+.orbit-float {
+  animation: orbitFloat 6s ease-in-out infinite;
+}
+
+/* Continuous right-to-left collaborator marquee */
+@keyframes marqueeScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  animation: marqueeScroll 38s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover,
+.marquee-track:focus-within {
+  animation-play-state: paused;
+}
+
+/* Hide native volume/mute controls on players with audio intentionally disabled */
+.audio-disabled-video::-webkit-media-controls-mute-button,
+.audio-disabled-video::-webkit-media-controls-volume-slider,
+.audio-disabled-video::-webkit-media-controls-volume-control-container {
+  display: none !important;
+}
+
+/* Subtle analog 35mm film grain overlay */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.045'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #262626;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF6838;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

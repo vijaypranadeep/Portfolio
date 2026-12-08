@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Netlify local state (contains site ID & link info)
+.netlify/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# OS files
+.DS_Store
+
+# Large video assets (hosted externally on Cloudflare R2)
+public/videos/
+optimized_videos/
